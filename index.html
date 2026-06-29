@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ramjee Gupta — Senior Android & KMP Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E44;
+    --accent: #00B4D8;
+    --accent-soft: #0096B4;
+    --gold: #F4A261;
+    --white: #F8FAFC;
+    --muted: #94A3B8;
+    --card: #162030;
+    --border: rgba(0,180,216,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--navy); color: var(--white); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(13,27,42,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--accent); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 7rem 2.5rem 4rem; position: relative; overflow: hidden; scroll-margin-top: 70px; }
+  .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,180,216,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(244,162,97,0.06) 0%, transparent 70%); pointer-events: none; }
+  .hero-inner { max-width: 900px; margin: 0 auto; width: 100%; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,180,216,0.1); border: 1px solid var(--border);
+    border-radius: 100px; padding: 0.35rem 1rem;
+    font-size: 0.8rem; color: var(--accent); font-weight: 500; margin-bottom: 1.5rem; letter-spacing: 0.04em;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 600px; margin-bottom: 2.5rem; line-height: 1.7; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--accent); color: var(--navy); }
+  .btn-primary:hover { background: var(--accent-soft); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+  .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2.5rem; scroll-margin-top: 70px; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 3rem; color: var(--white); }
+
+  /* ABOUT */
+  .about { background: var(--navy-mid); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-intro-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 1.5rem; position: relative; overflow: hidden; }
+  .about-intro-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--gold)); }
+  .about-intro-card p { color: var(--muted); line-height: 1.85; margin-bottom: 0.85rem; font-size: 0.92rem; }
+  .about-intro-card p:last-child { margin-bottom: 0; }
+  .about-intro-card strong { color: var(--white); }
+  .about-mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
+  .mini-stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; text-align: center; }
+  .mini-stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .mini-stat-label { font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.3; }
+  .contact-chips { display: flex; flex-direction: column; gap: 0.6rem; }
+  .chip { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip-icon { font-size: 1rem; }
+  .about-highlights { display: flex; flex-direction: column; gap: 0.85rem; }
+  .highlight-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; border-left: 3px solid var(--accent); transition: border-color 0.2s, transform 0.2s; }
+  .highlight-card:hover { border-left-color: var(--gold); transform: translateX(4px); }
+  .highlight-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--white); }
+  .highlight-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .highlight-meta { font-size: 0.72rem; color: var(--accent); margin-top: 0.35rem; font-weight: 500; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+  .skill-group { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .skill-group h4 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag { background: rgba(0,180,216,0.08); border: 1px solid rgba(0,180,216,0.18); color: var(--white); font-size: 0.78rem; padding: 0.3rem 0.7rem; border-radius: 6px; font-weight: 500; }
+
+  /* EXPERIENCE */
+  .exp-timeline { display: flex; flex-direction: column; gap: 0; }
+  .exp-item { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; position: relative; padding-bottom: 2.5rem; }
+  .exp-item:not(:last-child)::after { content: ''; position: absolute; left: 193px; top: 1.5rem; bottom: 0; width: 1px; background: var(--border); }
+  .exp-date { text-align: right; padding-top: 0.15rem; font-size: 0.8rem; color: var(--muted); font-weight: 500; line-height: 1.5; }
+  .exp-dot { position: absolute; left: 186px; top: 0.5rem; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--navy); z-index: 1; }
+  .exp-body { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .exp-company { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-bottom: 0.25rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .exp-role { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li { font-size: 0.875rem; color: var(--muted); padding-left: 1rem; position: relative; line-height: 1.6; }
+  .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; top: 0.05rem; }
+
+  /* PROJECTS */
+  .projects { background: var(--navy-mid); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s; display: flex; flex-direction: column; }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .project-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.75rem; }
+  .project-icon { font-size: 1.5rem; display: flex; align-items: center; }
+  .project-link { color: var(--muted); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+  .project-link:hover { color: var(--accent); }
+  .project-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .project-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .project-tag { background: rgba(244,162,97,0.08); border: 1px solid rgba(244,162,97,0.2); color: var(--gold); font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 4px; }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .edu-degree { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .edu-school { font-size: 0.85rem; color: var(--accent); margin-bottom: 0.25rem; }
+  .edu-year { font-size: 0.8rem; color: var(--muted); }
+
+  /* CONTACT */
+  .contact { background: var(--navy-mid); text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact p { color: var(--muted); margin-bottom: 2rem; font-size: 1rem; line-height: 1.7; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; font-size: 0.78rem; }
+    section { padding: 4rem 1.25rem; }
+    .hero { padding: 6rem 1.25rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.75rem; }
+    .exp-item::after { display: none; }
+    .exp-dot { display: none; }
+    .exp-date { text-align: left; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RG.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Available for Senior Roles</div>
+    <h1>Ramjee <span>Gupta</span></h1>
+    <p class="hero-sub">Senior Android & KMP Developer with 8+ years crafting scalable, high-performance mobile experiences — from virtual try-ons serving millions to AI-powered enterprise platforms and cross-platform apps with Kotlin Multiplatform.</p>
+    <div class="hero-actions">
+      <a href="mailto:ramjiguptarj21@gmail.com" class="btn btn-primary">Get in touch</a>
+      <a href="https://linkedin.com/in/ramjee-gupta" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+      <a href="https://github.com/ramjee-gupta" target="_blank" class="btn btn-outline">GitHub ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">8+</div><div class="stat-label">Years of Experience</div></div>
+      <div><div class="stat-num">6+</div><div class="stat-label">Products Shipped</div></div>
+      <div><div class="stat-num">90%</div><div class="stat-label">Efficiency Gains</div></div>
+      <div><div class="stat-num">15M+</div><div class="stat-label">Users Reached</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-label">Who I Am</div>
+    <div class="section-title">About Me</div>
+    <div class="about-grid">
+      <div>
+        <div class="about-intro-card">
+          <p>I'm a <strong>Senior Android & KMP Developer</strong> with <strong>8+ years</strong> of experience shipping scalable, high-performance mobile applications trusted by millions of users across the globe.</p>
+          <p>From architecting <strong>Virtual Try-On experiences</strong> for a beauty super-app, to building <strong>AI-driven enterprise workflow platforms</strong>, to now delivering a <strong>cross-platform Shell Asia app</strong> with Kotlin Multiplatform — I bring deep technical depth and a product-first mindset to every project I touch.</p>
+          <p>Proficient in <strong>Kotlin, Swift, Jetpack Compose, KMP, MVVM & Clean Architecture</strong>, I specialise in writing maintainable code at scale, reducing crashes, and crafting seamless user experiences on both Android and iOS.</p>
+          <p>Currently at <strong>Zapcom Group</strong> (May 2026 — Present), working on <strong>Shell Asia</strong> — serving 15M+ customers across 7 Asian countries using KMP for a true shared codebase.</p>
+        </div>
+        <div class="about-mini-stats">
+          <div class="mini-stat"><div class="mini-stat-num">8+</div><div class="mini-stat-label">Years Experience</div></div>
+          <div class="mini-stat"><div class="mini-stat-num">6+</div><div class="mini-stat-label">Products Shipped</div></div>
+          <div class="mini-stat"><div class="mini-stat-num">15M+</div><div class="mini-stat-label">Users Reached</div></div>
+        </div>
+        <div class="contact-chips">
+          <a href="mailto:ramjiguptarj21@gmail.com" class="chip"><span class="chip-icon">✉️</span> ramjiguptarj21@gmail.com</a>
+          <a href="tel:+918737808203" class="chip"><span class="chip-icon">📱</span> +91 8737808203</a>
+          <a href="https://linkedin.com/in/ramjee-gupta" target="_blank" class="chip"><span class="chip-icon">💼</span> linkedin.com/in/ramjee-gupta</a>
+          <a href="https://github.com/ramjee-gupta" target="_blank" class="chip"><span class="chip-icon">🐙</span> github.com/ramjee-gupta</a>
+          <span class="chip"><span class="chip-icon">📍</span> Bengaluru, India</span>
+        </div>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <h4>🐚 KMP — Shell Asia</h4>
+          <p>Building a cross-platform app for 15M+ Shell customers across 7 Asian countries using Kotlin Multiplatform, Ktor, Koin & Compose Multiplatform.</p>
+          <div class="highlight-meta">Zapcom Group · 2026 – Present</div>
+        </div>
+        <div class="highlight-card">
+          <h4>💄 Virtual Try-On at Scale</h4>
+          <p>Built real-time AR-powered beauty product preview for millions of Tira Beauty App users, along with a full rewards system and in-app ads monetisation.</p>
+          <div class="highlight-meta">Jio Platforms · 2024 – 2025</div>
+        </div>
+        <div class="highlight-card">
+          <h4>⚡ 90% Workflow Automation</h4>
+          <p>Integrated AI-driven agents into enterprise operations platform at Wooqer, boosting workflow automation and task completion rates by 90%.</p>
+          <div class="highlight-meta">Wooqer · 2025 – 2026</div>
+        </div>
+        <div class="highlight-card">
+          <h4>🚀 ANR & Performance Wins</h4>
+          <p>Drastically reduced Application Not Responding errors through targeted thread management, memory profiling, and Kotlin + Jetpack Compose migrations.</p>
+          <div class="highlight-meta">Jio Platforms & Anarock</div>
+        </div>
+        <div class="highlight-card">
+          <h4>🏗️ Enterprise at Scale</h4>
+          <p>Built society management, security ops, and payment apps (Anacity, Belong MAF, Gatekeeper) used across hundreds of residential communities in India and UAE.</p>
+          <div class="highlight-meta">Anarock · 2021 – 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Expertise</div>
+    <div class="section-title">Technical Skills</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="skill-tags">
+          <span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Swift</span><span class="tag">Dart</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Frameworks & Libraries</h4>
+        <div class="skill-tags">
+          <span class="tag">Jetpack Compose</span><span class="tag">Android SDK</span><span class="tag">Kotlin Multiplatform</span><span class="tag">Compose Multiplatform</span><span class="tag">SwiftUI</span><span class="tag">Flutter</span><span class="tag">Retrofit</span><span class="tag">Ktor</span><span class="tag">Room DB</span><span class="tag">SQLDelight</span><span class="tag">Coroutines</span><span class="tag">Kotlin Flow</span><span class="tag">Jetpack Libraries</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Architecture</h4>
+        <div class="skill-tags">
+          <span class="tag">MVVM</span><span class="tag">Clean Architecture</span><span class="tag">Repository Pattern</span><span class="tag">MVI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Dependency Injection</h4>
+        <div class="skill-tags">
+          <span class="tag">Dagger 2</span><span class="tag">Hilt</span><span class="tag">Koin</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Kotlin Multiplatform (KMP)</h4>
+        <div class="skill-tags">
+          <span class="tag">KMP / KMM</span><span class="tag">Compose Multiplatform</span><span class="tag">Ktor</span><span class="tag">Koin</span><span class="tag">SQLDelight</span><span class="tag">Kotlin Flow</span><span class="tag">Multiplatform Settings</span><span class="tag">Kotlinx Serialization</span><span class="tag">Kotlinx DateTime</span><span class="tag">Shared ViewModel</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Tools & Services</h4>
+        <div class="skill-tags">
+          <span class="tag">Firebase</span><span class="tag">Crashlytics</span><span class="tag">A/B Testing</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">CI/CD</span><span class="tag">Android Studio</span><span class="tag">Xcode</span><span class="tag">SVN</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Other</h4>
+        <div class="skill-tags">
+          <span class="tag">Payment Gateway</span><span class="tag">Third-party SDKs</span><span class="tag">REST APIs</span><span class="tag">Material Design</span><span class="tag">Agile / Scrum</span><span class="tag">Code Review</span><span class="tag">App Publishing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--navy-mid);">
+  <div class="section-inner">
+    <div class="section-label">Career</div>
+    <div class="section-title">Work Experience</div>
+    <div class="exp-timeline">
+
+      <div class="exp-item">
+        <div class="exp-date">May 2026 — Present</div>
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-company">Zapcom Group · Bengaluru</div>
+          <div class="exp-role">Senior Developer — Android & KMP</div>
+          <ul class="exp-bullets">
+            <li>Working on the Shell Asia project — a cross-platform mobile application for Shell's Asia operations serving 15M+ users across 7 countries.</li>
+            <li>Building with Kotlin Multiplatform (KMP) for simultaneous iOS and Android support from a shared codebase.</li>
+            <li>Leveraging KMP-compatible libraries — Ktor, Koin, SQLDelight, Kotlinx Serialization — for networking, DI, storage, and UI across platforms.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Sep 2025 — May 2026</div>
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-company">Wooqer (WOAS Technology Pvt. Ltd.) · Bengaluru</div>
+          <div class="exp-role">SDE 3 — Android Developer</div>
+          <ul class="exp-bullets">
+            <li>Modernized legacy applications by migrating to Kotlin and Jetpack Compose, improving code maintainability and UI responsiveness.</li>
+            <li>Increased workflow automation efficiency by 90% through process optimization and intelligent task routing.</li>
+            <li>Improved task completion rates by 90% by integrating AI-driven agents into the operations platform.</li>
+            <li>Maintained and enhanced large-scale task management and operations modules serving enterprise clients.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Jun 2024 — Aug 2025</div>
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-company">Jio Platforms · Bengaluru</div>
+          <div class="exp-role">SDE 3 — Android Developer</div>
+          <ul class="exp-bullets">
+            <li>Built the Virtual Try-On module for the Tira Beauty App, enabling millions of users to preview beauty products in real time.</li>
+            <li>Designed and implemented the Tira Points rewards system, boosting user engagement and retention.</li>
+            <li>Integrated Sponsored Ads framework into the application, driving incremental in-app monetization revenue.</li>
+            <li>Reduced ANR errors through targeted performance optimizations including thread management and memory profiling.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Feb 2021 — May 2024</div>
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-company">Anarock · Bengaluru</div>
+          <div class="exp-role">Senior Software Development Engineer — Android</div>
+          <ul class="exp-bullets">
+            <li>Built Gatekeeper, a security operations app for guards and supervisors, streamlining visitor and access management.</li>
+            <li>Developed Belong (MAF) for Majid Al Futtaim (UAE) — society management & payment application.</li>
+            <li>Built Anacity, a society management app with community features: polls, notices, complaints, and discussion forums.</li>
+            <li>Designed visitor management and amenities booking systems used across multiple residential societies.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Jul 2018 — Jan 2021</div>
+        <div class="exp-dot"></div>
+        <div class="exp-body">
+          <div class="exp-company">Eukleia Tech</div>
+          <div class="exp-role">Android Developer</div>
+          <ul class="exp-bullets">
+            <li>Developed advanced Android modules for enterprise-grade applications across full product lifecycle.</li>
+            <li>Performed code optimization, bug fixing, and unit testing to maintain application stability.</li>
+            <li>Collaborated with cross-functional teams to define requirements and deliver features on schedule.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-inner">
+    <div class="section-label">What I've Built</div>
+    <div class="section-title">Key Projects</div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon">
+            <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100" height="100" rx="20" fill="white"/>
+              <g transform="translate(50,54) scale(0.82)">
+                <path d="M0,-52 C-6,-52 -10,-46 -10,-40 C-10,-34 -6,-28 0,-28 C6,-28 10,-34 10,-40 C10,-46 6,-52 0,-52 Z" fill="#DD1D21"/>
+                <path d="M0,-50 C-4,-44 -18,-38 -26,-20 C-8,-26 -4,-22 0,-16 C4,-22 8,-26 26,-20 C18,-38 4,-44 0,-50Z" fill="#F7B718"/>
+                <path d="M-26,-20 C-38,-10 -44,4 -40,18 C-28,8 -20,10 -14,16 C-16,6 -14,-6 -8,-16 C-18,-12 -24,-16 -26,-20Z" fill="#F7B718"/>
+                <path d="M26,-20 C38,-10 44,4 40,18 C28,8 20,10 14,16 C16,6 14,-6 8,-16 C18,-12 24,-16 26,-20Z" fill="#F7B718"/>
+                <path d="M-40,18 C-42,32 -36,44 -26,50 C-22,38 -14,34 -6,36 C-10,26 -14,16 -14,16 C-20,10 -28,8 -40,18Z" fill="#F7B718"/>
+                <path d="M40,18 C42,32 36,44 26,50 C22,38 14,34 6,36 C10,26 14,16 14,16 C20,10 28,8 40,18Z" fill="#F7B718"/>
+                <path d="M-26,50 C-14,58 14,58 26,50 C14,34 6,36 0,38 C-6,36 -14,34 -26,50Z" fill="#F7B718"/>
+                <rect x="-34" y="50" width="68" height="12" rx="4" fill="#DD1D21"/>
+              </g>
+            </svg>
+          </span>
+          <a href="https://play.google.com/store/search?q=shell+asia&c=apps&hl=en" target="_blank" class="project-link">Play Store ↗</a>
+        </div>
+        <h3>Shell Asia</h3>
+        <p>Cross-platform mobile app serving <strong style="color:var(--white);">15M+ customers</strong> across India, Indonesia, Malaysia, Oman, Philippines, Singapore & Thailand. Features digital loyalty rewards, touchless points earning, station locator, personalised offers, integrated digital payments, and business/personal transaction switching — built with Kotlin Multiplatform (KMP) for simultaneous iOS and Android delivery from a shared codebase.</p>
+        <div class="project-tags">
+          <span class="project-tag">KMP</span><span class="project-tag">Kotlin</span><span class="project-tag">iOS & Android</span><span class="project-tag">Ktor</span><span class="project-tag">Koin</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon">🤖</span>
+          <a href="https://play.google.com/store/search?q=wooqer&c=apps&hl=en" target="_blank" class="project-link">Play Store ↗</a>
+        </div>
+        <h3>Wooqer</h3>
+        <p>Enterprise process automation platform with AI-driven agents for intelligent workflow management, task routing, and operational efficiency at scale.</p>
+        <div class="project-tags">
+          <span class="project-tag">Kotlin</span><span class="project-tag">Jetpack Compose</span><span class="project-tag">AI Agents</span><span class="project-tag">MVVM</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon">💄</span>
+          <a href="https://play.google.com/store/search?q=tira&c=apps&hl=en" target="_blank" class="project-link">Play Store ↗</a>
+        </div>
+        <h3>Tira Beauty App</h3>
+        <p>Beauty e-commerce app featuring Virtual Try-On for real-time product preview, Tira Points rewards system, and sponsored ads monetization — serving millions of users.</p>
+        <div class="project-tags">
+          <span class="project-tag">Kotlin</span><span class="project-tag">AR / Virtual Try-On</span><span class="project-tag">Firebase</span><span class="project-tag">Performance</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon">🏘️</span>
+          <a href="https://play.google.com/store/search?q=anacity&c=apps&hl=en" target="_blank" class="project-link">Play Store ↗</a>
+        </div>
+        <h3>Anacity</h3>
+        <p>Society management application with rich community features including polls, notices, complaints, amenities booking, and discussion forums for residential communities.</p>
+        <div class="project-tags">
+          <span class="project-tag">Kotlin</span><span class="project-tag">REST APIs</span><span class="project-tag">Room DB</span><span class="project-tag">Firebase</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon">🇦🇪</span>
+          <a href="https://play.google.com/store/apps/details?id=com.apnacomplex.mylodha&hl=en" target="_blank" class="project-link">Play Store ↗</a>
+        </div>
+        <h3>Belong (MAF)</h3>
+        <p>Society management and payment app for Majid Al Futtaim (UAE). Enables residents to manage dues, maintenance requests, visitor management, and community services.</p>
+        <div class="project-tags">
+          <span class="project-tag">Kotlin</span><span class="project-tag">Payment Gateway</span><span class="project-tag">Clean Architecture</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon">🔐</span>
+          <a href="https://play.google.com/store/search?q=gatekeeper+by+apnacomplex&c=apps&hl=en" target="_blank" class="project-link">Play Store ↗</a>
+        </div>
+        <h3>Gatekeeper</h3>
+        <p>Security operations application for residential and commercial properties, streamlining guard and supervisor workflows for visitor and access control management.</p>
+        <div class="project-tags">
+          <span class="project-tag">Kotlin</span><span class="project-tag">Security</span><span class="project-tag">Access Control</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Academic Background</div>
+    <div class="section-title">Education</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">Master of Computer Applications (MCA)</div>
+        <div class="edu-school">National Institute of Technology (NIT), Durgapur</div>
+        <div class="edu-year">2015 – 2018</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+        <div class="edu-school">Punjab Technical University (PTU)</div>
+        <div class="edu-year">2011 – 2014</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="background: var(--navy-mid);">
+  <div class="section-inner">
+    <div class="section-label">Learning & Growth</div>
+    <div class="section-title">Certifications</div>
+    <div class="skills-grid">
+
+      <div class="skill-group" style="border-left: 3px solid var(--accent);">
+        <h4>🎨 Compose in Android Studio</h4>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:0.25rem;">Jetpack Compose for UI Design</p>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:0.75rem;">Meta · Issued Aug 2024</p>
+        <a href="https://www.coursera.org/account/accomplishments/verify/XX0GECND0H4C" target="_blank" style="font-size:0.8rem; color:var(--accent); text-decoration:none;">View Certificate ↗</a>
+      </div>
+
+      <div class="skill-group" style="border-left: 3px solid var(--accent);">
+        <h4>📋 Agile Project Management</h4>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:0.25rem;">Agile methodologies & Scrum frameworks</p>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:0.75rem;">Google · Issued Jun 2024</p>
+        <a href="https://www.coursera.org/account/accomplishments/verify/ETUY98AKMRFM" target="_blank" style="font-size:0.8rem; color:var(--accent); text-decoration:none;">View Certificate ↗</a>
+      </div>
+
+      <div class="skill-group" style="border-left: 3px solid var(--accent);">
+        <h4>🤖 Introduction to Generative AI</h4>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:0.25rem;">Foundations of GenAI & LLMs</p>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:0.75rem;">Google Cloud · Issued Jun 2024</p>
+        <a href="https://www.coursera.org/account/accomplishments/verify/YMVKRFJ95RER" target="_blank" style="font-size:0.8rem; color:var(--accent); text-decoration:none;">View Certificate ↗</a>
+      </div>
+
+      <div class="skill-group" style="border-left: 3px solid var(--accent);">
+        <h4>💡 Design Thinking for Innovation</h4>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:0.25rem;">Human-centred design & creative problem solving</p>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:0.75rem;">University of Virginia · Issued Jun 2024</p>
+        <a href="https://www.coursera.org/account/accomplishments/verify/AS6XWCLFNS7K" target="_blank" style="font-size:0.8rem; color:var(--accent); text-decoration:none;">View Certificate ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner contact-inner">
+    <div class="section-label">Let's Connect</div>
+    <div class="section-title">Get in Touch</div>
+    <p>Open to senior Android & KMP engineering roles, interesting product challenges, and collaboration opportunities. Feel free to reach out.</p>
+    <div class="contact-links">
+      <a href="mailto:ramjiguptarj21@gmail.com" class="btn btn-primary">✉️ Email Me</a>
+      <a href="tel:+918737808203" class="btn btn-outline">📱 Call</a>
+      <a href="https://linkedin.com/in/ramjee-gupta" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+      <a href="https://github.com/ramjee-gupta" target="_blank" class="btn btn-outline">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Ramjee Gupta · Senior Android & KMP Developer · Bengaluru, India</p>
+</footer>
+
+</body>
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const navHeight = document.querySelector('nav').offsetHeight;
+        const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</html>
